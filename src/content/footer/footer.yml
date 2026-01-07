@@ -1,0 +1,33 @@
+logo: /images/cta.webp
+logoAlt: Logo pele aura
+menu:
+  - label: Sobre
+    href: "#sobre"
+  - label: Serviçosvvv
+    href: "#servicos"
+  - label: Benefícios
+    href: "#servicos"
+  - label: Avaliações
+    href: "#avaliacoes"
+  - label: Dúvidas
+    href: "#duvidas"
+  - label: Contato
+    href: "#contato"
+socials:
+  - label: Instagram
+    href: https://instagram.com/
+  - label: X / Twitter
+    href: https://x.com/
+  - label: Facebook
+    href: https://facebook.com/
+address: |
+  Rua das Camélias, 248
+  Jardim Aurora – São Paulo
+contacts:
+  - label: WhatsApp
+    href: https://api.whatsapp.com/send/?phone=5511945380602
+  - label: E-mail
+    href: mailto:contato@auraskin.com
+  - label: Telefone
+    href: tel:+5511945380602
+copyright: © 2025 — Todos os direitos reservados. a ibrahim!!! vcfbdfb
