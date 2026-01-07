@@ -1,5 +1,5 @@
 function renderBody(status, content) {
-  const html = `
+  return `
     <script>
       const receiveMessage = (message) => {
         window.opener.postMessage(
@@ -12,13 +12,13 @@ function renderBody(status, content) {
       window.opener.postMessage("authorizing:github", "*");
     </script>
     `;
-  return new Blob([html]);
 }
 
 export async function onRequest(context) {
-  const { request, env } = context;
+  const { env, request } = context;
   const client_id = env.GITHUB_CLIENT_ID;
   const client_secret = env.GITHUB_CLIENT_SECRET;
+
   try {
     const url = new URL(request.url);
     const code = url.searchParams.get("code");
@@ -35,20 +35,25 @@ export async function onRequest(context) {
       }
     );
     const result = await response.json();
+
     if (result.error) {
       return new Response(renderBody("error", result), {
         headers: { "content-type": "text/html;charset=UTF-8" },
         status: 401,
       });
     }
+
     const token = result.access_token;
-    const responseBody = renderBody("success", { token, provider: "github" });
+    const responseBody = renderBody("success", {
+      token,
+      provider: "github",
+    });
+
     return new Response(responseBody, {
       headers: { "content-type": "text/html;charset=UTF-8" },
       status: 200,
     });
   } catch (error) {
-    console.error(error);
     return new Response(error.message, {
       headers: { "content-type": "text/html;charset=UTF-8" },
       status: 500,

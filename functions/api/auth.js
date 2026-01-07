@@ -1,6 +1,7 @@
 export async function onRequest(context) {
-  const { request, env } = context;
+  const { env, request } = context;
   const client_id = env.GITHUB_CLIENT_ID;
+
   try {
     const url = new URL(request.url);
     const redirectUrl = new URL("https://github.com/login/oauth/authorize");
@@ -13,7 +14,6 @@ export async function onRequest(context) {
     );
     return Response.redirect(redirectUrl.href, 301);
   } catch (error) {
-    console.error(error);
     return new Response(error.message, { status: 500 });
   }
 }
